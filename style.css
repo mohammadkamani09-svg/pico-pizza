@@ -104,8 +104,11 @@ button,
   align-items: center;
   gap: 30px;
   background:
-    radial-gradient(ellipse at 15% 50%, #75121b 0%, transparent 48%),
-    linear-gradient(135deg, #21100d, #100d0c 70%);
+  linear-gradient(
+    rgba(10, 7, 6, 0.55),
+    rgba(10, 7, 6, 0.65)
+  ),
+  url("./IMG_20261212_214550_750.jpg") center / cover no-repeat;
   border-bottom: 1px solid #51351b;
 }
 
