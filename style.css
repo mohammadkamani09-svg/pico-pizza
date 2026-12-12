@@ -375,24 +375,24 @@ footer {
     margin: 15px 4% 35px;
     padding: 22px;
   }
+
+/* Mobile layout */
+@media (max-width: 420px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-@media (max-width: 420px) {
-  .product-grid {
-    grid-template-columns: 1fr;
-  }
-  
-/* PICO - Cart and Overlay Fix */
-
+/* Global overlay */
 .overlay {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.5);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity .25s ease;
+    transition: opacity .25s ease, visibility .25s ease;
 }
 
 .overlay.show {
@@ -401,7 +401,7 @@ footer {
     pointer-events: auto;
 }
 
-/* Cart Drawer */
+/* Cart drawer */
 .cart-drawer {
     position: fixed;
     top: 0;
@@ -484,3 +484,4 @@ footer {
 }
 
 }
+
