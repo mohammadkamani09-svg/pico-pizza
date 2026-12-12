@@ -299,12 +299,31 @@ footer {
   text-align: center;
 }
 
+
+/* FIX: Overlay darkness issue */
+
 .overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background: #000a;
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 24, 18, 0.44);
+    z-index: 10;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
 }
+
+/* Show overlay only when needed */
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
 
 @media (max-width: 760px) {
   .topbar {
