@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>پیکو | پیتزای تازه، حال خوب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">P</span><span><b>PICO</b><small>پیتزا و فست‌فود</small></span></a>
+  <nav><a href="#menu">منو</a><a href="#offers">پیشنهاد ویژه</a><a href="#about">درباره پیکو</a></nav>
+  <button class="cart-button" id="openCart">سبد خرید <span id="cartCount">۰</span></button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">تازه از فر، مخصوص تو</span>
+      <h1>یه برش از<br><em>حالِ خوب.</em></h1>
+      <p>پیتزای دلخواهت رو انتخاب کن؛ تازه آماده می‌کنیم و به دستت می‌رسونیم.</p>
+      <div class="hero-actions"><a class="primary" href="#menu">دیدن منو <span>←</span></a><span class="delivery-note">● سفارش آنلاین · بیرون‌بر</span></div>
+      <div class="hero-stats"><div><b>مواد تازه</b><small>هر روز آماده</small></div><div><b>انتخاب راحت</b><small>سفارش در چند قدم</small></div><div><b>پیکو</b><small>با عشق پخته می‌شه</small></div></div>
+    </div>
+    <div class="hero-art"><div class="sun"></div><div class="hero-pizza"><div class="pizza-crust"><div class="pizza-cheese"></div><i class="pep p1"></i><i class="pep p2"></i><i class="pep p3"></i><i class="pep p4"></i><i class="olive o1"></i><i class="olive o2"></i><i class="leaf l1"></i><i class="leaf l2"></i></div></div><div class="floating-tag">داغ و تازه <span>✦</span></div><div class="hero-sticker">PICO<br><small>GOOD FOOD<br>GOOD MOOD</small></div></div>
+  </section>
+  <section class="menu-section" id="menu">
+    <div class="section-heading"><div><span class="eyebrow">انتخاب خوشمزه‌ی تو</span><h2>منوی پیکو</h2></div><p>از کلاسیک‌های دوست‌داشتنی تا ترکیب‌های ویژه.</p></div>
+    <div class="filters" id="filters"><button class="active" data-category="همه">همه</button><button data-category="پیتزای ایتالیایی">ایتالیایی</button><button data-category="پیتزای آمریکایی">آمریکایی</button><button data-category="کنار غذا">کنار غذا</button><button data-category="نوشیدنی">نوشیدنی</button></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+  <section class="offer" id="offers"><div><span class="eyebrow">پیشنهاد این هفته</span><h2>یه انتخاب تازه<br>برای یه حال خوب.</h2><p>پیشنهادهای ویژه رو اینجا دنبال کن؛ آیتم‌ها و قیمت‌ها قابل ویرایش‌اند.</p><a href="#menu" class="dark-button">سفارش از منو ←</a></div><div class="offer-graphic"><div class="offer-circle">WEEKLY<br><b>SPECIAL</b><br>✦</div><div class="offer-pizza">🍕</div></div></section>
+  <section class="values" id="about"><div><span>✳</span><b>مواد اولیه تازه</b><small>طعم خوب از انتخاب خوب شروع می‌شه.</small></div><div><span>↗</span><b>سفارش راحت</b><small>منو رو ببین و انتخابت رو ثبت کن.</small></div><div><span>♡</span><b>ساخته‌شده با عشق</b><small>پیکو برای لحظه‌های خوشمزه.</small></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">P</span><span><b>PICO</b><small>پیتزا و فست‌فود</small></span></a><p>پیکو؛ یه برش از حال خوب.</p><small>© PICO — نسخه‌ی اولیه‌ی وب‌سایت</small></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سبد خرید">
+  <div class="drawer-head"><div><span class="eyebrow">سفارش تو</span><h2>سبد خرید</h2></div><button class="close" id="closeCart" aria-label="بستن">×</button></div>
+  <div id="cartItems" class="cart-items"><p class="empty">سبدت هنوز خالیه 🍕</p></div>
+  <div class="cart-bottom"><div class="total-row"><span>جمع سفارش</span><b id="cartTotal">۰ تومان</b></div><button class="primary wide" id="checkoutButton">ادامه و ثبت سفارش</button><small>پرداخت آنلاین پس از اتصال درگاه پرداخت فعال می‌شود.</small></div>
+</aside>
+
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <button class="close modal-close" id="closeCheckout">×</button>
+  <span class="eyebrow">فقط چند قدم تا غذای خوشمزه</span><h2 id="checkoutTitle">اطلاعات سفارش</h2>
+  <form id="checkoutForm">
+    <label>نام و نام خانوادگی<input name="customer" required placeholder="نام شما"></label>
+    <label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره موبایل"></label>
+    <label>روش دریافت<select name="delivery"><option value="ارسال">ارسال با پیک</option><option value="حضوری">تحویل حضوری</option></select></label>
+    <label>نشانی تحویل<textarea name="address" rows="2" placeholder="برای تحویل حضوری لازم نیست"></textarea></label>
+    <label>توضیحات سفارش<textarea name="notes" rows="2" placeholder="مثلاً بدون زیتون"></textarea></label>
+    <div class="checkout-total"><span>مبلغ نهایی</span><b id="checkoutTotal">۰ تومان</b></div>
+    <button class="primary wide" type="submit">ثبت سفارش آزمایشی</button>
+    <p class="fine-print">این نسخه نمایشی است و پولی دریافت نمی‌کند. برای فروش واقعی باید درگاه پرداخت و سرور سفارش‌گیری تنظیم شود.</p>
+  </form>
+</div>
+
+<button class="admin-toggle" id="adminToggle" title="مدیریت آزمایشی">⚙</button>
+<div class="admin-panel" id="adminPanel"><button class="close" id="closeAdmin">×</button><span class="eyebrow">ابزار محلی</span><h3>مدیریت منو (آزمایشی)</h3><p>قیمت‌ها در همین مرورگر ذخیره می‌شوند؛ این پنل امن یا مناسب مدیریت عمومی نیست.</p><label>محصول<select id="adminProduct"></select></label><label>قیمت جدید (تومان)<input id="adminPrice" inputmode="numeric" type="number" min="0"></label><button class="primary wide" id="savePrice">ذخیره قیمت</button><button class="text-button" id="resetMenu">بازگرداندن منوی اولیه</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
