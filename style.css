@@ -159,10 +159,10 @@ button,
 }
 
 .sun {
-  width: 220px;
-  height: 220px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  background: url('LOGO-URL') center / contain no-repeat;
+  background: linear-gradient(135deg, var(--gold), var(--red));
   box-shadow: 0 0 70px #ffbd2e35;
 }
 
