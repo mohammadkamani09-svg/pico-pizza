@@ -375,7 +375,7 @@ footer {
     margin: 15px 4% 35px;
     padding: 22px;
   }
-
+}
 /* Mobile layout */
 @media (max-width: 420px) {
     .product-grid {
@@ -483,5 +483,5 @@ footer {
     width: 100%;
 }
 
-}
+
 
