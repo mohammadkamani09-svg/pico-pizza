@@ -21,7 +21,7 @@
       <div class="hero-actions"><a class="primary" href="#menu">دیدن منو <span>←</span></a><span class="delivery-note">● سفارش آنلاین · بیرون‌بر</span></div>
       <div class="hero-stats"><div><b>مواد تازه</b><small>هر روز آماده</small></div><div><b>انتخاب راحت</b><small>سفارش در چند قدم</small></div><div><b>پیکو</b><small>با عشق پخته می‌شه</small></div></div>
     </div>
-    <div class="hero-art"><div class="sun"></div><div class="hero-pizza"><div class="pizza-crust"><div class="pizza-cheese"></div><i class="pep p1"></i><i class="pep p2"></i><i class="pep p3"></i><i class="pep p4"></i><i class="olive o1"></i><i class="olive o2"></i><i class="leaf l1"></i><i class="leaf l2"></i></div></div><div class="floating-tag">داغ و تازه <span>✦</span></div><div class="hero-sticker">PICO<br><small>GOOD FOOD<br>GOOD MOOD</small></div></div>
+    <div class="hero-art"><img class="sun" src="/pico-pizza/file_000000002cfc81f4905a54eea7bd2ab1.png" alt="لوگوی پیکو"></div><div class="hero-pizza"><div class="pizza-crust"><div class="pizza-cheese"></div><i class="pep p1"></i><i class="pep p2"></i><i class="pep p3"></i><i class="pep p4"></i><i class="olive o1"></i><i class="olive o2"></i><i class="leaf l1"></i><i class="leaf l2"></i></div></div><div class="floating-tag">داغ و تازه <span>✦</span></div><div class="hero-sticker">PICO<br><small>GOOD FOOD<br>GOOD MOOD</small></div></div>
   </section>
   <section class="menu-section" id="menu">
     <div class="section-heading"><div><span class="eyebrow">انتخاب خوشمزه‌ی تو</span><h2>منوی پیکو</h2></div><p>از کلاسیک‌های دوست‌داشتنی تا ترکیب‌های ویژه.</p></div>
