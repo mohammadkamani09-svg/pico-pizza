@@ -1,415 +1,62 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#151515">
-<title>PICO | پیکو پیتزا</title>
-<style>
-:root{--red:#ed3434;--bg:#111;--panel:#1d1d1d;--text:#fff8eb;--muted:#aaa;--border:#383838}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.container{width:min(1100px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#151515f5;border-bottom:1px solid var(--border)}
-.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:29px;font-weight:900;color:var(--red)}
-nav{display:flex;gap:18px;font-size:14px}
-nav a:hover{color:var(--red)}
-.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:bold}
-.primary{background:var(--red);color:white}
-.primary:hover{background:#ff4c4c}
-.primary:disabled{opacity:.5;cursor:not-allowed}
-.wide{width:100%}
-.hero{padding:65px 0;background:radial-gradient(ellipse at 15% 30%,#682323,transparent 50%),linear-gradient(135deg,#1c1c1c,#101010)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-.eyebrow{color:var(--red);font-weight:bold}
-h1{font-size:clamp(35px,5vw,58px);line-height:1.5;margin:10px 0}
-h1 span{color:var(--red)}
-h2{margin:0 0 20px;font-size:27px}
-.muted{color:var(--muted)}
-.hero-art{min-height:260px;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:25px;background:#ffffff08;font-size:clamp(110px,18vw,175px)}
-section{padding:48px 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filter{background:#252525;color:white;border:1px solid #444;padding:8px 15px;border-radius:25px}
-.filter.active{background:var(--red);border-color:var(--red)}
-.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.product,.cart-box,.checkout-box{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-.product-art{min-height:125px;display:grid;place-items:center;background:linear-gradient(135deg,#30221c,#201c1b);font-size:70px}
-.product-info{padding:14px}
-.product h3{margin:0;font-size:18px}
-.product p{color:var(--muted);font-size:13px;min-height:44px}
-.product-bottom,.cart-line,.total-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.price{font-weight:bold;color:#ffc875;font-size:13px}
-.add{width:40px;height:40px;padding:0;font-size:22px}
-.cart-box,.checkout-box{padding:20px}
-.cart-line{padding:12px 0;border-bottom:1px solid var(--border)}
-.qty{display:flex;align-items:center;gap:9px}
-.qty button{width:30px;height:30px;border:0;border-radius:7px;background:#333;color:white}
-.total-line{margin:18px 0;font-size:18px}
-.checkout-box{max-width:650px;margin:auto}
-label{display:block;margin:14px 0;font-weight:bold}
-input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #444;border-radius:9px;background:#111;color:white}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--red)}
-textarea{resize:vertical}
-input::placeholder,textarea::placeholder{color:#888}
-.notice{padding:12px;border-radius:10px;background:#382b19;color:#ffd38b;font-size:13px;margin:15px 0}
-[hidden]{display:none!important}
-#reviewCustomer{background:#111;padding:12px;border-radius:10px;overflow-wrap:anywhere}
-#reviewCustomer p{margin:7px 0}
-.text-button{display:block;width:100%;margin-top:10px;padding:10px;background:transparent;color:white;border:1px solid #555;border-radius:9px}
-footer{text-align:center;border-top:1px solid var(--border);padding:26px;color:var(--muted)}
-#toast{position:fixed;bottom:20px;right:50%;transform:translateX(50%);z-index:50;background:#fff;color:#111;padding:12px 18px;border-radius:10px;max-width:90%;box-shadow:0 4px 25px #0008}
-@media(max-width:700px){
-.hero{padding:35px 0}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:170px;font-size:115px}
-.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product-info{padding:10px}.product h3{font-size:15px}.product p{font-size:12px}.product-art{min-height:95px;font-size:53px}
-.nav{padding:10px 0}nav{width:100%;justify-content:center;order:3}
-}
-@media(max-width:350px){.menu-grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>پیکو | پیتزای تازه، حال خوب</title>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<header>
-<div class="container nav">
-<a class="logo" href="#home">PICO<span>.</span></a>
-<nav><a href="#home">خانه</a><a href="#menu">منو</a><a href="#cart">سبد خرید</a></nav>
-<a class="btn primary" href="#menu">سفارش غذا</a>
-</div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">P</span><span><b>PICO</b><small>پیتزا و فست‌فود</small></span></a>
+  <nav><a href="#menu">منو</a><a href="#offers">پیشنهاد ویژه</a><a href="#about">درباره پیکو</a></nav>
+  <button class="cart-button" id="openCart">سبد خرید <span id="cartCount">۰</span></button>
 </header>
-
 <main>
-<section class="hero" id="home">
-<div class="container hero-grid">
-<div>
-<span class="eyebrow">به دنیای پیکو خوش اومدی</span>
-<h1>یه برش از <span>حال خوب</span></h1>
-<p class="muted">پیتزای مورد علاقه‌ات رو انتخاب کن، سفارشت رو بچین و از طعم خوب لذت ببر.</p>
-<a href="#menu" class="btn primary">دیدن منو ←</a>
-</div>
-<div class="hero-art" aria-label="پیتزا">🍕</div>
-</div>
-</section>
-
-<section id="menu">
-<div class="container">
-<h2>منوی پیکو</h2>
-<div class="filters" id="filters">
-<button class="filter active" data-category="همه">همه</button>
-<button class="filter" data-category="ایتالیایی">ایتالیایی</button>
-<button class="filter" data-category="آمریکایی">آمریکایی</button>
-<button class="filter" data-category="کنارغذا">کنارغذا</button>
-<button class="filter" data-category="نوشیدنی">نوشیدنی</button>
-</div>
-<div class="menu-grid" id="menuGrid"></div>
-</div>
-</section>
-
-<section id="cart">
-<div class="container">
-<h2>سبد خرید تو</h2>
-<div class="cart-box">
-<div id="cartItems"></div>
-<div class="total-line"><span>مبلغ کل</span><strong id="cartTotal">۰ تومان</strong></div>
-<button id="checkoutButton" class="btn primary wide" disabled>ادامه سفارش</button>
-</div>
-</div>
-</section>
-
-<section id="checkout">
-<div class="container">
-<div class="checkout-box">
-<span class="eyebrow">مرحله بعدی</span>
-<h2>اطلاعات سفارش</h2>
-<p id="checkoutHint" class="muted">ابتدا غذاهای موردنظرت رو به سبد اضافه کن.</p>
-
-<div id="checkoutFields" hidden>
-<form id="checkoutForm">
-<label>نام و نام خانوادگی
-<input name="customer" required autocomplete="name" placeholder="نام شما">
-</label>
-<label>شماره تماس
-<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="شماره تماس">
-</label>
-<label>روش دریافت
-<select name="delivery" id="deliveryMethod">
-<option value="ارسال">ارسال با پیک</option>
-<option value="حضوری">تحویل حضوری</option>
-</select>
-</label>
-<div id="addressWrap">
-<label>آدرس کامل
-<textarea name="address" id="deliveryAddress" rows="3" required autocomplete="street-address" placeholder="خیابان، کوچه، پلاک و واحد"></textarea>
-</label>
-</div>
-<label>توضیحات سفارش (اختیاری)
-<textarea name="notes" rows="2" placeholder="مثلاً توضیحات تحویل"></textarea>
-</label>
-<div class="total-line"><span>مبلغ سفارش</span><strong id="checkoutTotal">۰ تومان</strong></div>
-<button class="btn primary wide" type="submit">ادامه و بررسی سفارش</button>
-</form>
-</div>
-
-<div id="reviewStep" hidden>
-<h3>بررسی نهایی سفارش</h3>
-<div id="reviewCustomer"></div>
-<div id="reviewItems"></div>
-<div class="total-line"><span>مبلغ نهایی</span><strong id="reviewTotal">۰ تومان</strong></div>
-<div class="notice">این نسخه آزمایشی است. پرداخت واقعی انجام نمی‌شود و سفارش برای آشپزخانه ارسال نخواهد شد.</div>
-<button class="btn primary wide" id="confirmDemoOrder" type="button">تأیید سفارش آزمایشی</button>
-<button class="text-button" id="backToDetails" type="button">بازگشت و ویرایش اطلاعات</button>
-</div>
-
-<div id="success" hidden>
-<h3>سفارش آزمایشی ثبت شد ✅</h3>
-<p id="successMessage"></p>
-<p class="muted">این رسید فقط در همین مرورگر ذخیره می‌شود و رسید پرداخت نیست.</p>
-<button class="btn primary wide" id="newOrder" type="button">سفارش جدید</button>
-</div>
-</div>
-</div>
-</section>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">تازه از فر، مخصوص تو</span>
+      <h1>یه برش از<br><em>حالِ خوب.</em></h1>
+      <p>پیتزای دلخواهت رو انتخاب کن؛ تازه آماده می‌کنیم و به دستت می‌رسونیم.</p>
+      <div class="hero-actions"><a class="primary" href="#menu">دیدن منو <span>←</span></a><span class="delivery-note">● سفارش آنلاین · بیرون‌بر</span></div>
+      <div class="hero-stats"><div><b>مواد تازه</b><small>هر روز آماده</small></div><div><b>انتخاب راحت</b><small>سفارش در چند قدم</small></div><div><b>پیکو</b><small>با عشق پخته می‌شه</small></div></div>
+    </div>
+    <div class="hero-art"><img class="sun" src="/pico-pizza/file_000000002cfc81f4905a54eea7bd2ab1.png" alt="لوگوی پیکو"></div><div class="hero-pizza"><div class="pizza-crust"><div class="pizza-cheese"></div><i class="pep p1"></i><i class="pep p2"></i><i class="pep p3"></i><i class="pep p4"></i><i class="olive o1"></i><i class="olive o2"></i><i class="leaf l1"></i><i class="leaf l2"></i></div></div><div class="floating-tag">داغ و تازه <span>✦</span></div><div class="hero-sticker">PICO<br><small>GOOD FOOD<br>GOOD MOOD</small></div></div>
+  </section>
+  <section class="menu-section" id="menu">
+    <div class="section-heading"><div><span class="eyebrow">انتخاب خوشمزه‌ی تو</span><h2>منوی پیکو</h2></div><p>از کلاسیک‌های دوست‌داشتنی تا ترکیب‌های ویژه.</p></div>
+    <div class="filters" id="filters"><button class="active" data-category="همه">همه</button><button data-category="پیتزای ایتالیایی">ایتالیایی</button><button data-category="پیتزای آمریکایی">آمریکایی</button><button data-category="کنار غذا">کنار غذا</button><button data-category="نوشیدنی">نوشیدنی</button></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+  <section class="offer" id="offers"><div><span class="eyebrow">پیشنهاد این هفته</span><h2>یه انتخاب تازه<br>برای یه حال خوب.</h2><p>پیشنهادهای ویژه رو اینجا دنبال کن؛ آیتم‌ها و قیمت‌ها قابل ویرایش‌اند.</p><a href="#menu" class="dark-button">سفارش از منو ←</a></div><div class="offer-graphic"><div class="offer-circle">WEEKLY<br><b>SPECIAL</b><br>✦</div><div class="offer-pizza">🍕</div></div></section>
+  <section class="values" id="about"><div><span>✳</span><b>مواد اولیه تازه</b><small>طعم خوب از انتخاب خوب شروع می‌شه.</small></div><div><span>↗</span><b>سفارش راحت</b><small>منو رو ببین و انتخابت رو ثبت کن.</small></div><div><span>♡</span><b>ساخته‌شده با عشق</b><small>پیکو برای لحظه‌های خوشمزه.</small></div></section>
 </main>
+<footer><a class="brand" href="#"><span class="brand-mark">P</span><span><b>PICO</b><small>پیتزا و فست‌فود</small></span></a><p>پیکو؛ یه برش از حال خوب.</p><small>© PICO — نسخه‌ی اولیه‌ی وب‌سایت</small></footer>
 
-<footer><div class="logo">PICO<span>.</span></div><p>پیکو؛ یه برش از حال خوب 🍕</p></footer>
-<div id="toast" hidden role="status"></div>
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سبد خرید">
+  <div class="drawer-head"><div><span class="eyebrow">سفارش تو</span><h2>سبد خرید</h2></div><button class="close" id="closeCart" aria-label="بستن">×</button></div>
+  <div id="cartItems" class="cart-items"><p class="empty">سبدت هنوز خالیه 🍕</p></div>
+  <div class="cart-bottom"><div class="total-row"><span>جمع سفارش</span><b id="cartTotal">۰ تومان</b></div><button class="primary wide" id="checkoutButton">ادامه و ثبت سفارش</button><small>پرداخت آنلاین پس از اتصال درگاه پرداخت فعال می‌شود.</small></div>
+</aside>
 
-<script>
-"use strict";
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <button class="close modal-close" id="closeCheckout">×</button>
+  <span class="eyebrow">فقط چند قدم تا غذای خوشمزه</span><h2 id="checkoutTitle">اطلاعات سفارش</h2>
+  <form id="checkoutForm">
+    <label>نام و نام خانوادگی<input name="customer" required placeholder="نام شما"></label>
+    <label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره موبایل"></label>
+    <label>روش دریافت<select name="delivery"><option value="ارسال">ارسال با پیک</option><option value="حضوری">تحویل حضوری</option></select></label>
+    <label>نشانی تحویل<textarea name="address" rows="2" placeholder="برای تحویل حضوری لازم نیست"></textarea></label>
+    <label>توضیحات سفارش<textarea name="notes" rows="2" placeholder="مثلاً بدون زیتون"></textarea></label>
+    <div class="checkout-total"><span>مبلغ نهایی</span><b id="checkoutTotal">۰ تومان</b></div>
+    <button class="primary wide" type="submit">ثبت سفارش آزمایشی</button>
+    <p class="fine-print">این نسخه نمایشی است و پولی دریافت نمی‌کند. برای فروش واقعی باید درگاه پرداخت و سرور سفارش‌گیری تنظیم شود.</p>
+  </form>
+</div>
 
-const products=[
-{id:1,name:"مارگاریتا",category:"ایتالیایی",price:220000,icon:"🍕",desc:"سس گوجه، پنیر موزارلا و ریحان"},
-{id:2,name:"پپرونی",category:"ایتالیایی",price:310000,icon:"🍕",desc:"پپرونی و پنیر با طعمی جذاب"},
-{id:3,name:"چهار پنیر",category:"ایتالیایی",price:330000,icon:"🧀",desc:"ترکیب چهار پنیر خوشمزه"},
-{id:4,name:"پیتزای مخصوص پیکو",category:"آمریکایی",price:390000,icon:"🍕",desc:"ترکیب مخصوص پیکو با مواد متنوع"},
-{id:5,name:"چیکن باربیکیو",category:"آمریکایی",price:350000,icon:"🍗",desc:"مرغ، پنیر و سس باربیکیو"},
-{id:6,name:"گوشت و قارچ",category:"آمریکایی",price:370000,icon:"🍕",desc:"گوشت، قارچ و پنیر"},
-{id:7,name:"سیب‌زمینی",category:"کنارغذا",price:100000,icon:"🍟",desc:"سیب‌زمینی ترد و خوشمزه"},
-{id:8,name:"نان سیر",category:"کنارغذا",price:120000,icon:"🥖",desc:"نان برشته با طعم سیر"},
-{id:9,name:"نوشابه",category:"نوشیدنی",price:35000,icon:"🥤",desc:"نوشیدنی خنک"}
-];
-
-let cart=[];
-let customerData=null;
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat("fa-IR").format(n)+" تومان";
-
-function toast(message){
-const el=$("toast");
-el.textContent=message;
-el.hidden=false;
-clearTimeout(toast.timer);
-toast.timer=setTimeout(()=>el.hidden=true,2500);
-}
-
-function renderMenu(category="همه"){
-const grid=$("menuGrid");
-grid.replaceChildren();
-products.filter(p=>category==="همه"||p.category===category).forEach(p=>{
-const card=document.createElement("article");
-card.className="product";
-const art=document.createElement("div");
-art.className="product-art";
-art.textContent=p.icon;
-art.setAttribute("aria-hidden","true");
-const info=document.createElement("div");
-info.className="product-info";
-const title=document.createElement("h3");
-title.textContent=p.name;
-const desc=document.createElement("p");
-desc.textContent=p.desc;
-const bottom=document.createElement("div");
-bottom.className="product-bottom";
-const price=document.createElement("span");
-price.className="price";
-price.textContent=money(p.price);
-const add=document.createElement("button");
-add.className="btn primary add";
-add.type="button";
-add.textContent="+";
-add.setAttribute("aria-label","افزودن "+p.name);
-add.addEventListener("click",()=>addToCart(p.id));
-bottom.append(price,add);
-info.append(title,desc,bottom);
-card.append(art,info);
-grid.appendChild(card);
-});
-}
-
-function addToCart(id){
-const product=products.find(p=>p.id===id);
-if(!product)return;
-const item=cart.find(i=>i.id===id);
-if(item)item.qty++;
-else cart.push({...product,qty:1});
-renderCart();
-toast(product.name+" به سبد اضافه شد.");
-}
-
-function changeQty(id,amount){
-const item=cart.find(i=>i.id===id);
-if(!item)return;
-item.qty+=amount;
-cart=cart.filter(i=>i.qty>0);
-renderCart();
-}
-
-function totalPrice(){
-return cart.reduce((sum,item)=>sum+item.price*item.qty,0);
-}
-
-function renderCart(){
-const area=$("cartItems");
-area.replaceChildren();
-if(!cart.length){
-const p=document.createElement("p");
-p.className="muted";
-p.textContent="سبد خریدت هنوز خالیه.";
-area.appendChild(p);
-}
-cart.forEach(item=>{
-const row=document.createElement("div");
-row.className="cart-line";
-const name=document.createElement("span");
-name.textContent=item.name;
-const qty=document.createElement("div");
-qty.className="qty";
-const minus=document.createElement("button");
-minus.type="button";
-minus.textContent="−";
-minus.setAttribute("aria-label","کم کردن تعداد");
-minus.onclick=()=>changeQty(item.id,-1);
-const count=document.createElement("span");
-count.textContent=new Intl.NumberFormat("fa-IR").format(item.qty);
-const plus=document.createElement("button");
-plus.type="button";
-plus.textContent="+";
-plus.setAttribute("aria-label","زیاد کردن تعداد");
-plus.onclick=()=>changeQty(item.id,1);
-qty.append(minus,count,plus);
-row.append(name,qty);
-area.appendChild(row);
-});
-$("cartTotal").textContent=money(totalPrice());
-$("checkoutTotal").textContent=money(totalPrice());
-$("reviewTotal").textContent=money(totalPrice());
-$("checkoutButton").disabled=!cart.length;
-}
-
-$("filters").addEventListener("click",e=>{
-const button=e.target.closest("[data-category]");
-if(!button)return;
-document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===button));
-renderMenu(button.dataset.category);
-});
-
-$("checkoutButton").addEventListener("click",()=>{
-if(!cart.length){toast("ابتدا غذا انتخاب کن.");return;}
-$("checkoutFields").hidden=false;
-$("reviewStep").hidden=true;
-$("success").hidden=true;
-$("checkoutHint").hidden=true;
-$("checkout").scrollIntoView({behavior:"smooth"});
-});
-
-$("deliveryMethod").addEventListener("change",()=>{
-const delivery=$("deliveryMethod").value==="ارسال";
-$("addressWrap").hidden=!delivery;
-$("deliveryAddress").required=delivery;
-});
-
-$("checkoutForm").addEventListener("submit",e=>{
-e.preventDefault();
-if(!cart.length){toast("سبد خرید خالی است.");return;}
-customerData=Object.fromEntries(new FormData($("checkoutForm")).entries());
-$("reviewCustomer").replaceChildren();
-
-const details=[["نام",customerData.customer],["شماره تماس",customerData.phone],["روش دریافت",customerData.delivery]];
-if(customerData.delivery==="ارسال")details.push(["آدرس",customerData.address]);
-if(customerData.notes.trim())details.push(["توضیحات",customerData.notes]);
-
-details.forEach(([label,value])=>{
-const p=document.createElement("p");
-const strong=document.createElement("strong");
-strong.textContent=label+": ";
-p.append(strong,document.createTextNode(value));
-$("reviewCustomer").appendChild(p);
-});
-
-$("reviewItems").replaceChildren();
-cart.forEach(item=>{
-const row=document.createElement("div");
-row.className="cart-line";
-const name=document.createElement("span");
-name.textContent=item.name+" × "+new Intl.NumberFormat("fa-IR").format(item.qty);
-const price=document.createElement("strong");
-price.textContent=money(item.price*item.qty);
-row.append(name,price);
-$("reviewItems").appendChild(row);
-});
-
-$("reviewTotal").textContent=money(totalPrice());
-$("checkoutFields").hidden=true;
-$("reviewStep").hidden=false;
-$("checkout").scrollIntoView({behavior:"smooth"});
-});
-
-$("backToDetails").addEventListener("click",()=>{
-$("reviewStep").hidden=true;
-$("checkoutFields").hidden=false;
-});
-
-$("confirmDemoOrder").addEventListener("click",()=>{
-if(!cart.length||!customerData){toast("اطلاعات سفارش کامل نیست.");return;}
-
-const order={
-orderNumber:"PICO-"+Date.now().toString().slice(-6),
-createdAt:new Date().toISOString(),
-customer:customerData.customer,
-phone:customerData.phone,
-delivery:customerData.delivery,
-address:customerData.delivery==="ارسال"?customerData.address:"",
-notes:customerData.notes,
-items:cart.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price})),
-total:totalPrice(),
-status:"آزمایشی؛ پرداخت نشده"
-};
-
-try{
-const orders=JSON.parse(localStorage.getItem("picoDemoOrders")||"[]");
-if(!Array.isArray(orders))throw new Error("Invalid data");
-orders.push(order);
-localStorage.setItem("picoDemoOrders",JSON.stringify(orders));
-}catch{
-toast("ذخیره آزمایشی انجام نشد.");
-return;
-}
-
-$("successMessage").textContent="شماره سفارش آزمایشی: "+order.orderNumber+" | مبلغ: "+money(order.total);
-cart=[];
-customerData=null;
-renderCart();
-$("checkoutForm").reset();
-$("addressWrap").hidden=false;
-$("deliveryAddress").required=true;
-$("checkoutFields").hidden=true;
-$("reviewStep").hidden=true;
-$("success").hidden=false;
-$("checkout").scrollIntoView({behavior:"smooth"});
-});
-
-$("newOrder").addEventListener("click",()=>{
-$("success").hidden=true;
-$("checkoutHint").hidden=false;
-$("checkout").scrollIntoView({behavior:"smooth"});
-});
-
-renderMenu();
-renderCart();
-</script>
-</body>
-</html>
+<button class="admin-toggle" id="adminToggle" title="مدیریت آزمایشی">⚙</button>
+<div class="admin-panel" id="adminPanel"><button class="close" id="closeAdmin">×</button><span class="eyebrow">ابزار محلی</span><h3>مدیریت منو (آزمایشی)</h3><p>قیمت‌ها در همین مرورگر ذخیره می‌شوند؛ این پنل امن یا مناسب مدیریت عمومی نیست.</p><label>محصول<select id="adminProduct"></select></label><label>قیمت جدید (تومان)<input id="adminPrice" inputmode="numeric" type="number" min="0"></label><button class="primary wide" id="savePrice">ذخیره قیمت</button><button class="text-button" id="resetMenu">بازگرداندن منوی اولیه</button></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
