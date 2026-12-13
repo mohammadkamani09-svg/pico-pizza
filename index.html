@@ -41,22 +41,8 @@
 </aside>
 
 <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-  <button class="close modal-close" id="closeCheckout">×</button>
-  <span class="eyebrow">فقط چند قدم تا غذای خوشمزه</span><h2 id="checkoutTitle">اطلاعات سفارش</h2>
-  <form id="checkoutForm">
-    <label>نام و نام خانوادگی<input name="customer" required placeholder="نام شما"></label>
-    <label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره موبایل"></label>
-    <label>روش دریافت<select name="delivery"><option value="ارسال">ارسال با پیک</option><option value="حضوری">تحویل حضوری</option></select></label>
-    <label>نشانی تحویل<textarea name="address" rows="2" placeholder="برای تحویل حضوری لازم نیست"></textarea></label>
-    <label>توضیحات سفارش<textarea name="notes" rows="2" placeholder="مثلاً بدون زیتون"></textarea></label>
-    <div class="checkout-total"><span>مبلغ نهایی</span><b id="checkoutTotal">۰ تومان</b></div>
-    <button class="primary wide" type="submit">ثبت سفارش آزمایشی</button>
-    <p class="fine-print">این نسخه نمایشی است و پولی دریافت نمی‌کند. برای فروش واقعی باید درگاه پرداخت و سرور سفارش‌گیری تنظیم شود.</p>
-  </form>
-</div>
+  
 
 <button class="admin-toggle" id="adminToggle" title="مدیریت آزمایشی">⚙</button>
 <div class="admin-panel" id="adminPanel"><button class="close" id="closeAdmin">×</button><span class="eyebrow">ابزار محلی</span><h3>مدیریت منو (آزمایشی)</h3><p>قیمت‌ها در همین مرورگر ذخیره می‌شوند؛ این پنل امن یا مناسب مدیریت عمومی نیست.</p><label>محصول<select id="adminProduct"></select></label><label>قیمت جدید (تومان)<input id="adminPrice" inputmode="numeric" type="number" min="0"></label><button class="primary wide" id="savePrice">ذخیره قیمت</button><button class="text-button" id="resetMenu">بازگرداندن منوی اولیه</button></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
-</body></html>
+<div class="toast" id="toas
