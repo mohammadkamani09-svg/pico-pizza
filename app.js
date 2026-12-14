@@ -229,6 +229,7 @@ function hidePanels() {
   $("cartDrawer").classList.remove("open");
   $("overlay").classList.remove("show");
   $("checkoutModal").classList.remove("show");
+  $("checkoutModal").hidden = true;
 }
 
 function toast(message) {
@@ -258,15 +259,77 @@ $("filters").querySelectorAll("button").forEach(button => {
 });
 
 // باز و بسته کردن سبد خرید
+
+function setCheckoutStep(step) {
+  $("checkoutInfoStep").hidden = step !== 1;
+  $("checkoutReviewStep").hidden = step !== 2;
+
+  $("checkoutStepOne").classList.toggle("active", step === 1);
+  $("checkoutStepTwo").classList.toggle("active", step === 2);
+}
+
+function updateDeliveryFields() {
+  const isDelivery = $("checkoutDelivery").value === "ارسال";
+
+  $("checkoutAddressField").hidden = !isDelivery;
+  $("checkoutAddress").placeholder = isDelivery
+    ? "نشانی کامل برای ارسال با پیک"
+    : "برای تحویل حضوری لازم نیست";
+}
+
+function escapeCheckoutText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderCheckoutReview() {
+  $("checkoutReviewItems").innerHTML = cart.map(item => `
+    <div class="review-line">
+      <span>${escapeCheckoutText(item.name)} × ${fa(item.qty)}</span>
+      <b>${money(item.price * item.qty)}</b>
+    </div>
+  `).join("");
+
+  const form = $("checkoutForm");
+  const data = new FormData(form);
+  const delivery = data.get("delivery");
+  const address = String(data.get("address") || "").trim();
+  const notes = String(data.get("notes") || "").trim();
+
+  $("checkoutReviewCustomer").innerHTML = `
+    <p>نام: ${escapeCheckoutText(data.get("customer"))}</p>
+    <p>شماره تماس: ${escapeCheckoutText(data.get("phone"))}</p>
+    <p>روش دریافت: ${escapeCheckoutText(
+      delivery === "حضوری" ? "تحویل حضوری" : "ارسال با پیک"
+    )}</p>
+    ${delivery === "ارسال"
+      ? `<p>نشانی: ${escapeCheckoutText(address)}</p>`
+      : ""}
+    ${notes
+      ? `<p>توضیحات: ${escapeCheckoutText(notes)}</p>`
+      : ""}
+  `;
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
+
+  $("checkoutTotal").textContent = money(total);
+}
+
+// باز و بسته کردن سبد خرید
 $("openCart").onclick = showCart;
 $("closeCart").onclick = hidePanels;
 $("overlay").onclick = hidePanels;
 
-$("closeCheckout").onclick = () => {
-  $("checkoutModal").classList.remove("show");
-};
+$("closeCheckout").onclick = hidePanels;
 
-// باز کردن فرم ثبت سفارش
 $("checkoutButton").onclick = () => {
   if (!cart.length) {
     toast("اول یک محصول به سبد خرید اضافه کن.");
@@ -274,12 +337,65 @@ $("checkoutButton").onclick = () => {
   }
 
   hidePanels();
-  $("checkoutModal").classList.add("show");
+  $("checkoutModal").hidden = false;
+  $("overlay").classList.add("show");
+
+  setCheckoutStep(1);
+  updateDeliveryFields();
 };
 
-// بررسی اطلاعات و ثبت سفارش آزمایشی
+$("backToCart").onclick = () => {
+  hidePanels();
+  showCart();
+};
+
+$("checkoutDelivery").addEventListener("change", updateDeliveryFields);
+
+$("goToReview").onclick = () => {
+  if (!cart.length) {
+    toast("سبد خرید خالی است.");
+    hidePanels();
+    return;
+  }
+
+  const form = $("checkoutForm");
+  const customer = form.elements.customer.value.trim();
+  const phone = form.elements.phone.value.trim();
+  const delivery = form.elements.delivery.value;
+  const address = form.elements.address.value.trim();
+
+  if (!customer) {
+    toast("نام و نام خانوادگی را وارد کن.");
+    form.elements.customer.focus();
+    return;
+  }
+
+  if (!phone) {
+    toast("شماره تماس را وارد کن.");
+    form.elements.phone.focus();
+    return;
+  }
+
+  if (delivery === "ارسال" && !address) {
+    toast("برای ارسال سفارش، نشانی را وارد کن.");
+    form.elements.address.focus();
+    return;
+  }
+
+  renderCheckoutReview();
+  setCheckoutStep(2);
+};
+
+$("backToInfo").onclick = () => {
+  setCheckoutStep(1);
+};
+
 $("checkoutForm").addEventListener("submit", event => {
   event.preventDefault();
+
+  if (!$("checkoutReviewStep").hidden === false) {
+    return;
+  }
 
   if (!cart.length) {
     toast("سبد خرید خالی است.");
@@ -296,12 +412,14 @@ $("checkoutForm").addEventListener("submit", event => {
 
   if (!data.customer || !data.phone) {
     toast("نام و شماره تماس را وارد کن.");
+    setCheckoutStep(1);
     return;
   }
 
   if (data.delivery === "ارسال" && !data.address) {
     toast("برای ارسال سفارش، نشانی را وارد کن.");
-    $("checkoutModal").querySelector('[name="address"]').focus();
+    setCheckoutStep(1);
+    form.elements.address.focus();
     return;
   }
 
@@ -347,6 +465,8 @@ $("checkoutForm").addEventListener("submit", event => {
   cart = [];
   renderCart();
   form.reset();
+  updateDeliveryFields();
+  setCheckoutStep(1);
   hidePanels();
 
   toast(
@@ -354,6 +474,8 @@ $("checkoutForm").addEventListener("submit", event => {
     " ثبت شد؛ پرداخت واقعی فعال نیست."
   );
 });
+
+updateDeliveryFields();
 
 // مدیریت آزمایشی قیمت‌ها
 function populateAdmin() {
