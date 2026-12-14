@@ -40,18 +40,337 @@
   <div class="cart-bottom"><div class="total-row"><span>جمع سفارش</span><b id="cartTotal">۰ تومان</b></div><button class="primary wide" id="checkoutButton">ادامه و ثبت سفارش</button><small>پرداخت آنلاین پس از اتصال درگاه پرداخت فعال می‌شود.</small></div>
 </aside>
 
-<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-  <button class="close modal-close" id="closeCheckout">×</button>
-  <span class="eyebrow">فقط چند قدم تا غذای خوشمزه</span><h2 id="checkoutTitle">اطلاعات سفارش</h2>
-  <form id="checkoutForm">
-    <label>نام و نام خانوادگی<input name="customer" required placeholder="نام شما"></label>
-    <label>شماره تماس<input name="phone" required inputmode="tel" placeholder="شماره موبایل"></label>
-    <label>روش دریافت<select name="delivery"><option value="ارسال">ارسال با پیک</option><option value="حضوری">تحویل حضوری</option></select></label>
-    <label>نشانی تحویل<textarea name="address" rows="2" placeholder="برای تحویل حضوری لازم نیست"></textarea></label>
-    <label>توضیحات سفارش<textarea name="notes" rows="2" placeholder="مثلاً بدون زیتون"></textarea></label>
-    <div class="checkout-total"><span>مبلغ نهایی</span><b id="checkoutTotal">۰ تومان</b></div>
-    <button class="primary wide" type="submit">ثبت سفارش آزمایشی</button>
-    <p class="fine-print">این نسخه نمایشی است و پولی دریافت نمی‌کند. برای فروش واقعی باید درگاه پرداخت و سرور سفارش‌گیری تنظیم شود.</p>
+
+<style>
+  #checkoutModal.checkout-modal {
+    position: fixed;
+    z-index: 1002;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(540px, calc(100% - 24px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 28px 22px 22px;
+    border: 1px solid #8f6b32;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #241815, #100d0c 72%);
+    color: #fff8ed;
+    box-shadow: 0 22px 70px #000b;
+    font-family: Vazirmatn, Tahoma, sans-serif;
+  }
+
+  #checkoutModal.checkout-modal[hidden],
+  #checkoutModal [hidden] {
+    display: none !important;
+  }
+
+  #checkoutModal .modal-close {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #493020;
+    border-radius: 50%;
+    color: #ffc247;
+    background: #171110;
+  }
+
+  #checkoutModal .checkout-heading {
+    padding: 6px 0 18px;
+    border-bottom: 1px solid #493020;
+    margin-bottom: 20px;
+  }
+
+  #checkoutModal .checkout-heading h2 {
+    margin: 5px 0;
+    font-size: 25px;
+    color: #fff8ed;
+  }
+
+  #checkoutModal .checkout-subtitle {
+    margin: 0;
+    color: #c9b9aa;
+    font-size: 13px;
+  }
+
+  #checkoutModal .checkout-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 24px;
+  }
+
+  #checkoutModal .checkout-step {
+    flex: 1;
+    text-align: center;
+    padding: 9px 5px;
+    border: 1px solid #493020;
+    border-radius: 12px;
+    color: #b9a99b;
+    font-size: 12px;
+    background: #171110;
+  }
+
+  #checkoutModal .checkout-step.active {
+    border-color: #ffc247;
+    color: #ffc247;
+    background: #382318;
+  }
+
+  #checkoutModal .checkout-step b {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 15px;
+  }
+
+  #checkoutModal .checkout-fields {
+    display: grid;
+    gap: 15px;
+  }
+
+  #checkoutModal .checkout-fields label {
+    display: grid;
+    gap: 7px;
+    color: #f5e7d8;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  #checkoutModal input,
+  #checkoutModal select,
+  #checkoutModal textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #54382a;
+    border-radius: 11px;
+    outline: none;
+    background: #100d0c;
+    color: #fff8ed;
+    font: inherit;
+    font-size: 14px;
+  }
+
+  #checkoutModal input:focus,
+  #checkoutModal select:focus,
+  #checkoutModal textarea:focus {
+    border-color: #ffc247;
+    box-shadow: 0 0 0 3px #ffc24718;
+  }
+
+  #checkoutModal textarea {
+    resize: vertical;
+  }
+
+  #checkoutModal .checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #67411f;
+    border-radius: 13px;
+    background: #211611;
+  }
+
+  #checkoutModal .checkout-total b {
+    color: #ffc247;
+    font-size: 18px;
+  }
+
+  #checkoutModal .checkout-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  #checkoutModal .checkout-actions button {
+    flex: 1;
+    min-height: 46px;
+    font-family: inherit;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  #checkoutModal .checkout-secondary {
+    border: 1px solid #6b4933;
+    background: #201714;
+    color: #fff8ed;
+  }
+
+  #checkoutModal .checkout-primary {
+    border: 0;
+    background: #c8101e;
+    color: white;
+  }
+
+  #checkoutModal .checkout-primary:hover {
+    background: #e01b2a;
+  }
+
+  #checkoutModal .checkout-secondary:hover {
+    border-color: #ffc247;
+  }
+
+  #checkoutModal .review-card {
+    padding: 15px;
+    border: 1px solid #493020;
+    border-radius: 13px;
+    background: #171110;
+  }
+
+  #checkoutModal .review-card h3 {
+    margin: 0 0 12px;
+    color: #ffc247;
+    font-size: 15px;
+  }
+
+  #checkoutModal .review-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #38271e;
+    font-size: 13px;
+  }
+
+  #checkoutModal .review-line:last-child {
+    border-bottom: 0;
+  }
+
+  #checkoutModal .review-muted {
+    color: #c9b9aa;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  #checkoutModal .fine-print {
+    margin: 15px 0 0;
+    color: #b9a99b;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 420px) {
+    #checkoutModal.checkout-modal {
+      padding: 25px 15px 18px;
+    }
+
+    #checkoutModal .checkout-heading h2 {
+      font-size: 22px;
+    }
+
+    #checkoutModal .checkout-step {
+      font-size: 10px;
+    }
+
+    #checkoutModal .checkout-actions {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<div class="modal checkout-modal" id="checkoutModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="checkoutTitle" hidden>
+
+  <button class="close modal-close" id="closeCheckout"
+          type="button" aria-label="بستن">×</button>
+
+  <div class="checkout-heading">
+    <span class="eyebrow">PICO · سفارش آنلاین</span>
+    <h2 id="checkoutTitle">سفارش خوشمزه‌ات نزدیکه!</h2>
+    <p class="checkout-subtitle">
+      اطلاعاتت رو وارد کن و قبل از ثبت، سفارشت رو بررسی کن.
+    </p>
+  </div>
+
+  <div class="checkout-progress" aria-label="مراحل ثبت سفارش">
+    <div class="checkout-step active" id="checkoutStepOne">
+      <b>۱</b>اطلاعات دریافت
+    </div>
+    <div class="checkout-step" id="checkoutStepTwo">
+      <b>۲</b>بررسی سفارش
+    </div>
+  </div>
+
+  <form id="checkoutForm" novalidate>
+    <section id="checkoutInfoStep">
+      <div class="checkout-fields">
+        <label>
+          نام و نام خانوادگی
+          <input name="customer" autocomplete="name"
+                 placeholder="نام کامل شما">
+        </label>
+
+        <label>
+          شماره تماس
+          <input name="phone" inputmode="tel"
+                 autocomplete="tel" placeholder="شماره موبایل">
+        </label>
+
+        <label>
+          روش دریافت سفارش
+          <select name="delivery" id="checkoutDelivery">
+            <option value="ارسال">ارسال با پیک</option>
+            <option value="حضوری">تحویل حضوری</option>
+          </select>
+        </label>
+
+        <label id="checkoutAddressField">
+          نشانی تحویل
+          <textarea name="address" id="checkoutAddress" rows="2"
+                    placeholder="نشانی کامل برای ارسال با پیک"></textarea>
+        </label>
+
+        <label>
+          توضیحات سفارش
+          <textarea name="notes" rows="2"
+                    placeholder="مثلاً توضیحات مربوط به سفارش"></textarea>
+        </label>
+      </div>
+
+      <div class="checkout-actions">
+        <button type="button" class="checkout-secondary"
+                id="backToCart">بازگشت به سبد</button>
+        <button type="button" class="checkout-primary"
+                id="goToReview">ادامه و بررسی ←</button>
+      </div>
+    </section>
+
+    <section id="checkoutReviewStep" hidden>
+      <div class="review-card">
+        <h3>🍕 خلاصه سفارش تو</h3>
+        <div id="checkoutReviewItems"></div>
+      </div>
+
+      <div class="review-card" style="margin-top:12px">
+        <h3>اطلاعات دریافت</h3>
+        <div id="checkoutReviewCustomer" class="review-muted"></div>
+      </div>
+
+      <div class="checkout-total">
+        <span>مبلغ نهایی</span>
+        <b id="checkoutTotal">۰ تومان</b>
+      </div>
+
+      <p class="fine-print">
+        این ثبت سفارش آزمایشی است؛ پرداخت واقعی فعال نیست و پولی دریافت نمی‌شود.
+      </p>
+
+      <div class="checkout-actions">
+        <button type="button" class="checkout-secondary"
+                id="backToInfo">بازگشت</button>
+        <button type="submit" class="checkout-primary">
+          تأیید و ثبت آزمایشی
+        </button>
+      </div>
+    </section>
   </form>
 </div>
 
