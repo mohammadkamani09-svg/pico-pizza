@@ -393,9 +393,9 @@ $("backToInfo").onclick = () => {
 $("checkoutForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  if (!$("checkoutReviewStep").hidden === false) {
-    return;
-  }
+if ($("checkoutReviewStep").hidden) {
+  return;
+}
 
   if (!cart.length) {
     toast("سبد خرید خالی است.");
